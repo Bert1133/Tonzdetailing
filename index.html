@@ -42,7 +42,13 @@ a{color:inherit;text-decoration:none}
 .nav-cta{background:var(--royal)!important;color:#fff!important;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .nav-cta:hover{background:var(--royal-d)!important}
 .nav-ghost{border:1px solid var(--line-2)}
-.burger{display:none;width:42px;height:42px;border:1px solid var(--line-2);border-radius:10px;background:var(--ink-2);align-items:center;justify-content:center;cursor:pointer}
+.nav-mobile{display:none;align-items:center;gap:10px}
+.nav-cta-m{background:var(--royal);color:#fff;font-family:'Sora';font-weight:600;font-size:14px;
+  padding:10px 16px;border-radius:10px;border:none;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transition:transform .12s var(--ease),background .25s}
+.nav-cta-m:hover{background:var(--royal-d)}
+.nav-cta-m:active{transform:translateY(1px) scale(.985)}
+.burger{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line-2);border-radius:10px;background:var(--ink-2);cursor:pointer;flex-shrink:0}
 .burger svg{width:20px;height:20px;stroke:var(--paper)}
 @media(max-width:760px){
   .nav-links{position:fixed;inset:62px 0 auto 0;flex-direction:column;gap:4px;padding:14px 24px 22px;
@@ -50,7 +56,8 @@ a{color:inherit;text-decoration:none}
     transform:translateY(-130%);transition:.4s var(--ease);align-items:stretch}
   .nav-links.open{transform:translateY(0)}
   .nav-links a{padding:13px 14px;font-size:15px}
-  .burger{display:flex}
+  .nav-mobile{display:flex}
+  .cta-desktop{display:none}
 }
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;border:none;
@@ -65,6 +72,7 @@ a{color:inherit;text-decoration:none}
 .btn.sm{padding:9px 15px;font-size:13.5px;border-radius:10px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btn.block{width:100%}
+.step-actions{display:flex;gap:12px;margin-top:18px}
 
 .hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;
   min-height:calc(100dvh - 70px);padding:40px 0}
@@ -89,9 +97,11 @@ a{color:inherit;text-decoration:none}
 .hero-art .badge b{font-family:'Saira';font-size:15px;font-variation-settings:'wght' 680}
 .hero-art .badge span{font-size:12px;color:var(--steel)}
 @media(max-width:860px){.hero{grid-template-columns:1fr;min-height:auto;padding:30px 0 10px;gap:28px}
-  .hero-art{order:-1;max-width:430px;margin:0 auto;width:100%}}
+  .hero-art{max-width:340px;margin:0 auto;width:100%;aspect-ratio:5/4}
+  .hero-cta{flex-direction:column}
+  .hero-cta .btn{width:100%}}
 
-section.blk{padding:74px 0;border-top:1px solid var(--line)}
+section.blk{padding:74px 0;border-top:1px solid var(--line);scroll-margin-top:74px}
 .sec-head{max-width:640px;margin-bottom:34px}
 .sec-head .kick{font-family:'Saira';font-weight:600;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gleam)}
 .sec-head h2{font-size:clamp(28px,4vw,42px);font-variation-settings:'wght' 740,'wdth' 102;margin-top:12px}
@@ -170,7 +180,7 @@ section.blk{padding:74px 0;border-top:1px solid var(--line)}
 .field label{font-size:13px;color:var(--steel);font-weight:500}
 .field label .req{color:var(--bad)}
 .field input,.field textarea{width:100%;background:var(--ink);border:1px solid var(--line-2);border-radius:11px;
-  padding:13px 14px;color:var(--paper);font-family:'Sora';font-size:15px;transition:.2s}
+  padding:13px 14px;color:var(--paper);font-family:'Sora';font-size:16px;transition:.2s}
 .field input::placeholder,.field textarea::placeholder{color:#5d6678}
 .field input:focus,.field textarea:focus{outline:none;border-color:var(--royal);box-shadow:0 0 0 4px rgba(44,80,230,.16)}
 .field.err input,.field.err textarea{border-color:var(--bad)}
@@ -233,7 +243,7 @@ section.blk{padding:74px 0;border-top:1px solid var(--line)}
 .tag.confirmed{background:rgba(44,80,230,.16);color:var(--gleam)}
 .tag.done{background:rgba(55,199,127,.16);color:var(--ok)}
 .tag.cancelled{background:rgba(229,84,75,.14);color:var(--bad)}
-.bk .links{display:flex;gap:8px;margin-top:2px}
+.bk .links{display:flex;gap:8px;margin-top:2px;flex-wrap:wrap;justify-content:flex-end}
 .bk .links a{font-size:12px;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .bk .links a:hover{color:var(--paper)}
 @media(max-width:680px){.bk{grid-template-columns:auto 1fr}.bk .act{grid-column:1/-1;flex-direction:row;justify-content:space-between}}
@@ -258,6 +268,20 @@ section.blk{padding:74px 0;border-top:1px solid var(--line)}
   box-shadow:var(--shadow);transition:.4s var(--ease);display:flex;align-items:center;gap:10px}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .toast svg{width:18px;height:18px;stroke:var(--ok)}
+@media(max-width:760px){
+  .step-actions{position:sticky;bottom:12px;z-index:6;margin-top:22px;
+    background:rgba(16,18,24,.86);backdrop-filter:blur(12px);
+    border:1px solid var(--line-2);border-radius:14px;padding:10px;
+    box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
+  .step-actions .btn{flex:1}
+  .summary{order:-1}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .panel{padding:18px}
+  .days,.dow{gap:5px}
+  .cal{max-width:none}
+}
 </style>
 </head>
 <body>
@@ -280,14 +304,17 @@ section.blk{padding:74px 0;border-top:1px solid var(--line)}
       <text x="222" y="138" text-anchor="middle" font-family="Saira" font-size="19" style="font-variation-settings:'wght' 600,'wdth' 72" letter-spacing="15" fill="currentColor" opacity=".8">DETAILING</text>
     </svg>
   </div>
-  <button class="burger" onclick="document.getElementById('navlinks').classList.toggle('open')" aria-label="Menu">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </button>
   <div class="nav-links" id="navlinks">
     <a onclick="go('/');closeNav()">Accueil</a>
     <a onclick="go('/');setTimeout(()=>scrollToId('service'),60);closeNav()">Le service</a>
     <a class="nav-ghost" onclick="go('/antoine');closeNav()">Espace Antoine</a>
-    <a class="nav-cta" onclick="go('/reserver');closeNav()">Réserver</a>
+    <a class="nav-cta cta-desktop" onclick="go('/reserver');closeNav()">Réserver</a>
+  </div>
+  <div class="nav-mobile">
+    <button class="nav-cta-m" onclick="go('/reserver');closeNav()">Réserver</button>
+    <button class="burger" onclick="document.getElementById('navlinks').classList.toggle('open')" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </nav>
 
@@ -384,61 +411,117 @@ section.blk{padding:74px 0;border-top:1px solid var(--line)}
 const OFFER = {
   spots:20,                       // nombre de personnes ayant droit au service
   contactName:"Antoine",
-  contactPhone:"(418) 627-3194",
+  contactPhone:"(418) 271-5387",
+  appointmentMinutes:120,         // durée par défaut d'un rendez-vous (pour l'ajout au calendrier)
   includes:["Aspirateur intérieur complet","Plastiques, vitres & tableau de bord","Lavage extérieur à la main","Jantes & pneus lustrés","Séchage main, sans traces"]
 };
-const ADMIN_PASS = "tonz2026"; // ⚠️ DÉMO seulement — voir DEPLOIEMENT.md pour une vraie authentification.
+const ADMIN_PASS = "tonz2026"; // ⚠️ utilisé seulement en mode local (sans Supabase). En prod, l'accès passe par Supabase Auth.
 
 /* =================================================================
-   COUCHE DE DONNÉES (localStorage → Supabase en prod, mêmes signatures)
+   SUPABASE  — laisser vide = mode local (localStorage) pour la démo.
+   Pour activer la persistance partagée + l'accès d'Antoine :
+     1) Crée un projet sur supabase.com
+     2) Exécute le fichier supabase.sql dans le SQL Editor
+     3) Crée le compte d'Antoine (Authentication → Add user)
+     4) Colle ci-dessous ton « Project URL » et ta clé « anon public »
+   La clé anon est conçue pour être publique côté navigateur (RLS protège les données).
    ================================================================= */
-const TonzDB = {
-  _get(k,d){ try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d} },
-  _set(k,v){ localStorage.setItem(k,JSON.stringify(v)) },
-  slots(){ return this._get('tonz_slots',[]) },
-  bookings(){ return this._get('tonz_bookings',[]) },
-  saveSlots(a){ this._set('tonz_slots',a) },
-  saveBookings(a){ this._set('tonz_bookings',a) },
-  addSlots(date,times){
-    const s=this.slots();
-    times.forEach(t=>{ if(!s.some(x=>x.date===date&&x.time===t)) s.push({id:uid(),date,time:t,status:'open'}); });
-    s.sort((a,b)=> a.date===b.date? a.time.localeCompare(b.time): a.date.localeCompare(b.date));
-    this.saveSlots(s);
-  },
-  removeSlot(id){ this.saveSlots(this.slots().filter(s=>s.id!==id)) },
-  openByDate(){ const m={}; this.slots().filter(s=>s.status==='open').forEach(s=>{(m[s.date]=m[s.date]||[]).push(s)}); return m; },
-  takenCount(){ return this.bookings().filter(b=>b.status!=='cancelled').length; },
-  book(payload){
-    const slots=this.slots(); const slot=slots.find(s=>s.id===payload.slotId&&s.status==='open');
-    if(!slot) return null;
-    slot.status='booked'; this.saveSlots(slots);
-    const ref='TZ-'+Math.random().toString(36).slice(2,6).toUpperCase()+Math.floor(10+Math.random()*89);
-    const b={id:uid(),ref,status:'confirmed',createdAt:Date.now(),...payload};
-    const bs=this.bookings(); bs.push(b); this.saveBookings(bs); return b;
-  },
-  updateBooking(id,patch){
-    const bs=this.bookings(); const b=bs.find(x=>x.id===id); if(!b)return;
-    Object.assign(b,patch);
-    if(patch.status==='cancelled'){ const s=this.slots(); const sl=s.find(x=>x.id===b.slotId); if(sl){sl.status='open';this.saveSlots(s)} }
-    this.saveBookings(bs);
-  }
+const SUPABASE = {
+  url:     "",   // ex. https://abcd1234.supabase.co
+  anonKey: ""    // clé « anon public »
 };
+const USE_SUPABASE = !!(SUPABASE.url && SUPABASE.anonKey);
+let sb = null, adminUser = null;
+
+/* =================================================================
+   COUCHE DE DONNÉES — cache mémoire (rendu synchrone) alimenté par
+   localStorage (mode local) OU Supabase (mode partagé).
+   Les écritures sont async ; les lectures restent synchrones (cache).
+   ================================================================= */
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7) }
 
-/* ---- seed démo ---- */
-(function seed(){
-  if(localStorage.getItem('tonz_seeded')) return;
-  const base=new Date(); const d=n=>{const x=new Date(base);x.setDate(x.getDate()+n);return iso(x)};
-  TonzDB.addSlots(d(2),['09:00','11:00','13:30']);
-  TonzDB.addSlots(d(3),['10:00','14:00']);
-  TonzDB.addSlots(d(5),['09:00','14:00']);
-  TonzDB.addSlots(d(6),['11:00']);
-  const slot=TonzDB.slots().find(s=>s.date===d(2)&&s.time==='09:00');
-  if(slot){ TonzDB.book({slotId:slot.id,date:slot.date,time:slot.time,name:'Maxime Tremblay',
-     phone:'(418) 555-0148',vehicle:'Mazda CX-5',color:'Gris',plate:'FZR 482',
-     notes:'Stationné dans le stationnement avant, près de l\'entrée principale.'}); }
-  localStorage.setItem('tonz_seeded','1');
-})();
+const store = { slots:[], bookings:[] };
+function sbToSlot(r){ return { id:r.id, date:r.date, time:r.time, status:r.status }; }
+function sbToBooking(r){ return { id:r.id, ref:r.ref, status:r.status, createdAt:r.created_at,
+  slotId:r.slot_id, date:r.date, time:r.time, name:r.name, phone:r.phone, email:r.email,
+  vehicle:r.vehicle, color:r.color, plate:r.plate, notes:r.notes }; }
+
+async function loadData(){
+  if(USE_SUPABASE && sb){
+    const r1 = await sb.from('slots').select('*').order('date').order('time');
+    store.slots = r1.error ? [] : (r1.data||[]).map(sbToSlot);
+    if(r1.error) console.warn('Lecture slots', r1.error.message);
+    if(adminUser){                                   // les réservations ne sont lisibles que par Antoine connecté
+      const r2 = await sb.from('bookings').select('*').order('created_at');
+      store.bookings = r2.error ? [] : (r2.data||[]).map(sbToBooking);
+      if(r2.error) console.warn('Lecture bookings', r2.error.message);
+    } else { store.bookings = []; }
+  } else if(USE_SUPABASE && !sb){
+    store.slots = []; store.bookings = [];   // clés présentes mais client non chargé (réseau)
+  } else {
+    try{ store.slots = JSON.parse(localStorage.getItem('tonz_slots')||'[]'); }catch(e){ store.slots=[]; }
+    try{ store.bookings = JSON.parse(localStorage.getItem('tonz_bookings')||'[]'); }catch(e){ store.bookings=[]; }
+  }
+}
+function saveLocal(){ if(!USE_SUPABASE){ localStorage.setItem('tonz_slots',JSON.stringify(store.slots)); localStorage.setItem('tonz_bookings',JSON.stringify(store.bookings)); } }
+
+const TonzDB = {
+  slots(){ return store.slots; },
+  bookings(){ return store.bookings; },
+  openByDate(){ const m={}; store.slots.filter(s=>s.status==='open').forEach(s=>{(m[s.date]=m[s.date]||[]).push(s)}); return m; },
+  takenCount(){ return store.slots.filter(s=>s.status==='booked').length; },
+
+  async addSlots(date,times){
+    const fresh = times.filter(t=>!store.slots.some(x=>x.date===date&&x.time===t));
+    if(USE_SUPABASE){
+      if(fresh.length){ const {error}=await sb.from('slots').insert(fresh.map(t=>({date,time:t,status:'open'}))); if(error) toast('Erreur Supabase : '+error.message); }
+      await loadData();
+    } else {
+      fresh.forEach(t=>store.slots.push({id:uid(),date,time:t,status:'open'}));
+      store.slots.sort((a,b)=> a.date===b.date? a.time.localeCompare(b.time): a.date.localeCompare(b.date));
+      saveLocal();
+    }
+  },
+  async removeSlot(id){
+    if(USE_SUPABASE){ const {error}=await sb.from('slots').delete().eq('id',id); if(error) toast('Erreur : '+error.message); await loadData(); }
+    else { store.slots = store.slots.filter(s=>s.id!==id); saveLocal(); }
+  },
+  async book(payload){
+    if(USE_SUPABASE){
+      const { data, error } = await sb.rpc('book_slot', {
+        p_slot_id:payload.slotId, p_name:payload.name, p_phone:payload.phone, p_email:payload.email||null,
+        p_vehicle:payload.vehicle, p_color:payload.color||null, p_plate:payload.plate||null, p_notes:payload.notes||null });
+      if(error){ toast('Erreur : '+error.message); return null; }
+      const row = Array.isArray(data) ? data[0] : data;
+      if(!row) return null;                              // plage déjà prise
+      const b = sbToBooking(row);
+      await loadData();
+      return b;
+    } else {
+      const slot=store.slots.find(s=>s.id===payload.slotId&&s.status==='open'); if(!slot) return null;
+      slot.status='booked';
+      const ref='TZ-'+Math.random().toString(36).slice(2,6).toUpperCase()+Math.floor(10+Math.random()*89);
+      const b={id:uid(),ref,status:'confirmed',createdAt:Date.now(),...payload};
+      store.bookings.push(b); saveLocal(); return b;
+    }
+  },
+  async updateBooking(id,patch){
+    if(USE_SUPABASE){
+      const b=store.bookings.find(x=>x.id===id);
+      const {error}=await sb.from('bookings').update({status:patch.status}).eq('id',id); if(error) toast('Erreur : '+error.message);
+      if(patch.status==='cancelled' && b){ await sb.from('slots').update({status:'open'}).eq('id',b.slotId); }
+      await loadData();
+    } else {
+      const b=store.bookings.find(x=>x.id===id); if(!b)return; Object.assign(b,patch);
+      if(patch.status==='cancelled'){ const sl=store.slots.find(x=>x.id===b.slotId); if(sl)sl.status='open'; }
+      saveLocal();
+    }
+  }
+};
+
+/* ---- données exemple retirées (prêt pour la livraison) ----
+   Le calendrier et les réservations démarrent vides.
+   Antoine publie ses vraies disponibilités dans l'Espace Antoine. */
 
 /* ===================== UTILITAIRES DATE ===================== */
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -449,6 +532,52 @@ function parseISO(s){ const [y,m,d]=s.split('-').map(Number); return new Date(y,
 function todayISO(){ return iso(new Date()) }
 function prettyDate(s){ const d=parseISO(s); return `${DOW[(d.getDay()+6)%7]} ${d.getDate()} ${MOIS[d.getMonth()]}` }
 function firstOfThisMonth(){ const d=new Date(); return new Date(d.getFullYear(),d.getMonth(),1) }
+
+/* ===================== AJOUTER AU CALENDRIER (.ics + Google Agenda) ===================== */
+function _p2(n){ return String(n).padStart(2,'0') }
+function calRange(dateISO,timeHHMM,minutes){
+  const [y,mo,d]=dateISO.split('-').map(Number);
+  const [h,mi]=timeHHMM.split(':').map(Number);
+  const s=new Date(y,mo-1,d,h,mi), e=new Date(s.getTime()+(minutes||120)*60000);
+  const f=dt=>`${dt.getFullYear()}${_p2(dt.getMonth()+1)}${_p2(dt.getDate())}T${_p2(dt.getHours())}${_p2(dt.getMinutes())}00`;
+  return { start:f(s), end:f(e) };
+}
+function googleCal(ev){
+  const q=new URLSearchParams({action:'TEMPLATE',text:ev.title,dates:ev.start+'/'+ev.end,details:ev.details||'',location:ev.location||''});
+  return 'https://calendar.google.com/calendar/render?'+q.toString();
+}
+function downloadIcs(ev,filename){
+  const esc=s=>String(s||'').replace(/([,;\\])/g,'\\$1').replace(/\r?\n/g,'\\n');
+  const now=new Date();
+  const stamp=`${now.getUTCFullYear()}${_p2(now.getUTCMonth()+1)}${_p2(now.getUTCDate())}T${_p2(now.getUTCHours())}${_p2(now.getUTCMinutes())}${_p2(now.getUTCSeconds())}Z`;
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Tonz Detailing//Reservation//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+    'BEGIN:VEVENT','UID:'+(ev.uid||('tz'+Date.now()))+'@tonz-detailing','DTSTAMP:'+stamp,
+    'DTSTART:'+ev.start,'DTEND:'+ev.end,'SUMMARY:'+esc(ev.title),'DESCRIPTION:'+esc(ev.details),'LOCATION:'+esc(ev.location),
+    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+  const a=document.createElement('a'); a.href=url; a.download=filename||'tonz-rendez-vous.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+function clientEvent(b){
+  const r=calRange(b.date,b.time,OFFER.appointmentMinutes);
+  return { title:'Detailing — Tonz', start:r.start, end:r.end, uid:'cli'+b.id,
+    details:`Rendez-vous detailing avec ${OFFER.contactName}.\nRéf : ${b.ref}\nVéhicule : ${b.vehicle||''}${b.color?' ('+b.color+')':''}\nContact : ${OFFER.contactPhone}` };
+}
+function antoineEvent(b){
+  const r=calRange(b.date,b.time,OFFER.appointmentMinutes);
+  return { title:`Tonz · ${b.name} — ${b.vehicle||'véhicule'}`, start:r.start, end:r.end, uid:'ant'+b.id,
+    details:`Client : ${b.name}\nTéléphone : ${b.phone}\nVéhicule : ${b.vehicle||''}${b.color?' ('+b.color+')':''}${b.plate?'\nPlaque : '+b.plate:''}${b.notes?'\nLieu / notes : '+b.notes:''}\nRéf : ${b.ref}` };
+}
+function calAddIcs(id,who){
+  let b=TonzDB.bookings().find(x=>x.id===id);
+  if(!b && typeof draft==='object' && draft && draft._done && draft._done.id===id) b=draft._done;
+  if(!b)return;
+  const ev = who==='antoine'? antoineEvent(b): clientEvent(b);
+  const safe = who==='antoine' ? 'tonz-'+String(b.name||'rdv').toLowerCase().replace(/[^a-z0-9]+/g,'-') : 'tonz-rendez-vous';
+  downloadIcs(ev, safe+'.ics'); toast('Fichier calendrier téléchargé');
+}
+const calIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>';
 
 /* ===================== ROUTAGE ===================== */
 function go(path){ const h='#'+path; if(location.hash===h){ router(); } else { location.hash=h; } }
@@ -507,7 +636,7 @@ function stepPlage(){
   return `<div class="book-layout"><div>
      <div class="panel"><div class="cal" id="cal"></div></div>
      <div class="panel" id="slotpanel" style="margin-top:16px">${slotMarkup()}</div>
-     <div style="margin-top:18px;display:flex;justify-content:flex-end">
+     <div class="step-actions" style="justify-content:flex-end">
        <button class="btn" id="s1next" ${draft.slotId?'':'disabled'} onclick="go('/reserver')">Continuer
          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
      </div>
@@ -575,13 +704,14 @@ function stepDetails(){
         <div class="field" id="f-name"><label>Nom complet <span class="req">*</span></label><input id="i-name" placeholder="Prénom Nom" autocomplete="name"><div class="errmsg">Entre ton nom.</div></div>
         <div class="field" id="f-phone"><label>Téléphone <span class="req">*</span></label><input id="i-phone" placeholder="(418) 000-0000" inputmode="tel" autocomplete="tel"><div class="errmsg">Numéro à 10 chiffres requis.</div></div>
       </div>
+      <div class="field"><label>Courriel <span class="hint" style="font-size:12px">(pour recevoir la confirmation)</span></label><input id="i-email" type="email" placeholder="prenom@exemple.com" inputmode="email" autocomplete="email"></div>
       <div class="grid2">
         <div class="field" id="f-veh"><label>Véhicule <span class="req">*</span></label><input id="i-veh" placeholder="Ex. Honda Civic 2021"><div class="errmsg">Indique ton véhicule.</div></div>
         <div class="field"><label>Couleur</label><input id="i-color" placeholder="Ex. Gris"></div>
       </div>
       <div class="field"><label>Plaque (pour repérer l'auto)</label><input id="i-plate" placeholder="Ex. FZR 482"></div>
       <div class="field"><label>Où est stationné le véhicule + notes</label><textarea id="i-notes" rows="3" placeholder="Ex. Stationnement avant, près de l'entrée. Détails particuliers…"></textarea><div class="hint">Tout détail qui aide Antoine à bien préparer la visite.</div></div>
-      <div style="display:flex;justify-content:space-between;margin-top:20px">
+      <div class="step-actions" style="justify-content:space-between">
         <button class="btn ghost" onclick="draft.slotId=null;draft.slotTime=null;go('/reserver')">← Plage horaire</button>
         <button class="btn" onclick="submitBooking()">Confirmer ma réservation
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></button>
@@ -590,17 +720,18 @@ function stepDetails(){
 }
 function val(id){ return (document.getElementById(id).value||'').trim() }
 function setErr(fid,on){ document.getElementById(fid).classList.toggle('err',on); return !on }
-function submitBooking(){
+async function submitBooking(){
   const name=val('i-name'),phone=val('i-phone'),veh=val('i-veh');
   let ok=true;
   ok=setErr('f-name',!name)&&ok;
   ok=setErr('f-phone',phone.replace(/\D/g,'').length<10)&&ok;
   ok=setErr('f-veh',!veh)&&ok;
   if(!ok){ toast('Vérifie les champs en rouge'); document.querySelector('.field.err input')?.focus(); return; }
-  const b=TonzDB.book({slotId:draft.slotId,date:draft.date,time:draft.slotTime,name,phone,
+  const btn=document.querySelector('.step-actions .btn:not(.ghost)'); if(btn){ btn.disabled=true; }
+  const b=await TonzDB.book({slotId:draft.slotId,date:draft.date,time:draft.slotTime,name,phone,email:val('i-email'),
     vehicle:veh,color:val('i-color'),plate:val('i-plate'),notes:val('i-notes')});
-  if(!b){ toast('Oups — cette plage vient d\'être prise. Choisis-en une autre.'); draft.slotId=null;draft.slotTime=null; go('/reserver'); return; }
-  draft._done=b; renderSuccess(b);
+  if(!b){ if(btn)btn.disabled=false; toast('Oups — cette plage vient d\'être prise. Choisis-en une autre.'); draft.slotId=null;draft.slotTime=null; go('/reserver'); return; }
+  draft._done=b; renderSuccess(b); toast('Réservation confirmée — réf '+b.ref);
 }
 function renderSuccess(b){
   document.getElementById('progress').innerHTML='';
@@ -617,7 +748,11 @@ function renderSuccess(b){
        </div>
      </div>
      <div style="margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-       <button class="btn" onclick="draft={};go('/')">Terminé</button>
+       <button class="btn" onclick="calAddIcs('${b.id}','client')">${calIcon}Ajouter à mon calendrier</button>
+       <button class="btn ghost" onclick="draft={};go('/')">Terminé</button>
+     </div>
+     <div style="margin-top:12px;font-size:12.5px;color:var(--muted)">
+       <a href="${googleCal(clientEvent(b))}" target="_blank" rel="noopener" style="color:var(--steel);text-decoration:underline;text-underline-offset:2px">Tu utilises Google Agenda ? Ajoute-le ici.</a>
      </div>
    </div></div>`;
 }
@@ -636,7 +771,7 @@ function renderAdmin(){
     <div class="book-head" style="margin-top:30px">
       <div><div style="font-size:12.5px;letter-spacing:.18em;color:var(--gleam);text-transform:uppercase;font-family:Saira;font-weight:600">Tableau de bord</div>
       <h1 style="font-size:30px;font-family:Saira;font-variation-settings:'wght' 740">Bonjour Antoine</h1></div>
-      <button class="btn ghost sm" onclick="adminAuthed=false;renderAdmin()">Déconnexion</button>
+      <button class="btn ghost sm" onclick="adminLogout()">Déconnexion</button>
     </div>
     <div class="stat-row">
       <div class="stat"><div class="k">Rendez-vous à venir</div><div class="v mono">${upcoming.length}</div></div>
@@ -648,20 +783,34 @@ function renderAdmin(){
       <div class="tab ${adminTab==='dispo'?'on':''}" onclick="adminTab='dispo';renderAdmin()">Disponibilités</div>
     </div>
     <div class="tabpane on">${adminTab==='res'?paneRes():paneDispo()}</div>
-    <div style="margin:30px 0 50px"><button class="btn ghost sm" onclick="resetDemo()">Réinitialiser les données démo</button></div>`;
+    <div style="margin:30px 0 50px"><button class="btn ghost sm" onclick="resetDemo()">Réinitialiser — effacer toutes les données</button></div>`;
   if(adminTab==='dispo') mountAdminCal();
 }
 function adminGate(){
+  const emailField = USE_SUPABASE
+    ? `<div class="field" id="f-email"><label>Courriel</label><input id="i-email" type="email" placeholder="antoine@exemple.com" autocomplete="username" inputmode="email" onkeydown="if(event.key==='Enter')tryLogin()"></div>`
+    : '';
   return `<div class="admin-gate">
     <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
     <h1>Espace Antoine</h1>
     <p>Gère tes disponibilités et consulte les réservations. Accès réservé.</p>
-    <div class="field" id="f-pass"><label>Mot de passe</label><input id="i-pass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')tryLogin()"><div class="errmsg">Mot de passe incorrect.</div></div>
+    ${emailField}
+    <div class="field" id="f-pass"><label>Mot de passe</label><input id="i-pass" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')tryLogin()"><div class="errmsg">${USE_SUPABASE?'Identifiants invalides.':'Mot de passe incorrect.'}</div></div>
     <button class="btn block" onclick="tryLogin()">Entrer</button>
-    <div style="margin-top:16px;font-size:12px;color:var(--muted)">Démo : mot de passe <b style="color:var(--steel)">tonz2026</b>.</div>
   </div>`;
 }
-function tryLogin(){ if(val('i-pass')===ADMIN_PASS){ adminAuthed=true; renderAdmin(); } else { document.getElementById('f-pass').classList.add('err'); toast('Mot de passe incorrect'); } }
+async function tryLogin(){
+  if(USE_SUPABASE){
+    const email=val('i-email'), pass=val('i-pass');
+    const { data, error } = await sb.auth.signInWithPassword({ email, password:pass });
+    if(error || !data || !data.user){ document.getElementById('f-pass').classList.add('err'); toast('Identifiants invalides'); return; }
+    adminUser=data.user; adminAuthed=true; await loadData(); renderAdmin();
+  } else {
+    if(val('i-pass')===ADMIN_PASS){ adminAuthed=true; renderAdmin(); }
+    else { document.getElementById('f-pass').classList.add('err'); toast('Mot de passe incorrect'); }
+  }
+}
+async function adminLogout(){ if(USE_SUPABASE){ try{ await sb.auth.signOut(); }catch(e){} adminUser=null; await loadData(); } adminAuthed=false; renderAdmin(); }
 function paneRes(){
   const bs=TonzDB.bookings().slice().sort((a,b)=> (a.date+a.time).localeCompare(b.date+b.time));
   const up=bs.filter(b=>b.status!=='cancelled'&&b.date>=todayISO());
@@ -675,14 +824,14 @@ function paneRes(){
         <div class="sub">${b.phone}${b.plate?' · '+b.plate:''}</div>
         ${b.notes?`<div class="addr">${pin}${b.notes}</div>`:''}</div>
       <div class="act"><span class="tag ${b.status}">${({confirmed:'Confirmé',done:'Terminé',cancelled:'Annulé'})[b.status]}</span>
-        <div class="links">${b.status==='confirmed'?`<a onclick="markBooking('${b.id}','done')">Terminé</a><a onclick="markBooking('${b.id}','cancelled')">Annuler</a>`:''}</div>
+        <div class="links">${b.status==='confirmed'?`<a onclick="markBooking('${b.id}','done')">Terminé</a><a onclick="markBooking('${b.id}','cancelled')">Annuler</a>`:''}${b.status!=='cancelled'?`<a href="${googleCal(antoineEvent(b))}" target="_blank" rel="noopener">+ Agenda</a><a onclick="calAddIcs('${b.id}','antoine')">.ics</a>`:''}</div>
       </div></div>`;
   }
   if(!bs.length) return `<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg><div>Aucune réservation pour l'instant.<br>Publie des disponibilités pour recevoir des réservations.</div></div>`;
   return (up.length?`<div style="font-size:13px;color:var(--steel);margin:4px 0 12px">À VENIR</div>`+up.map(card).join(''):'')
        + (rest.length?`<div style="font-size:13px;color:var(--muted);margin:24px 0 12px">HISTORIQUE</div>`+rest.map(card).join(''):'');
 }
-function markBooking(id,status){ TonzDB.updateBooking(id,{status}); toast(status==='done'?'Marqué comme terminé':'Réservation annulée — la plage est rouverte'); renderAdmin(); }
+async function markBooking(id,status){ await TonzDB.updateBooking(id,{status}); toast(status==='done'?'Marqué comme terminé':'Réservation annulée — la plage est rouverte'); renderAdmin(); }
 function paneDispo(){
   return `<div class="addslot">
     <div class="panel"><div class="cal" id="acal"></div></div>
@@ -710,8 +859,8 @@ function dispoEditor(){
     </div>`;
 }
 function addPending(){ const t=val('i-time'); if(t&&!pendingTimes.includes(t)){ pendingTimes.push(t); pendingTimes.sort(); renderAdmin(); } }
-function publishTimes(){ TonzDB.addSlots(adminSelDate,pendingTimes); toast(pendingTimes.length+' plage(s) publiée(s)'); pendingTimes=[]; renderAdmin(); }
-function delSlot(id){ TonzDB.removeSlot(id); toast('Plage retirée'); renderAdmin(); }
+async function publishTimes(){ const n=pendingTimes.length; await TonzDB.addSlots(adminSelDate,pendingTimes); toast(n+' plage(s) publiée(s)'); pendingTimes=[]; renderAdmin(); }
+async function delSlot(id){ await TonzDB.removeSlot(id); toast('Plage retirée'); renderAdmin(); }
 function mountAdminCal(){
   const host=document.getElementById('acal'); if(!host)return;
   const openMap=TonzDB.openByDate(); const bk={}; TonzDB.slots().filter(s=>s.status==='booked').forEach(s=>bk[s.date]=true);
@@ -733,11 +882,25 @@ function mountAdminCal(){
 }
 function adminShift(n){ adminMonth=new Date(adminMonth.getFullYear(),adminMonth.getMonth()+n,1); mountAdminCal(); }
 function adminPick(ds){ adminSelDate=ds; pendingTimes=[]; renderAdmin(); }
-function resetDemo(){ if(confirm('Effacer toutes les données et recharger la démo ?')){ localStorage.removeItem('tonz_slots');localStorage.removeItem('tonz_bookings');localStorage.removeItem('tonz_seeded'); location.reload(); } }
+function resetDemo(){ if(confirm('Effacer définitivement toutes les disponibilités et réservations ? Cette action est irréversible.')){ localStorage.removeItem('tonz_slots');localStorage.removeItem('tonz_bookings');localStorage.removeItem('tonz_seeded'); location.reload(); } }
 
 /* ===================== INIT ===================== */
-renderHome();
-router();
+function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=()=>rej(new Error('Échec du chargement : '+src)); document.head.appendChild(s); }); }
+async function init(){
+  renderHome();
+  if(USE_SUPABASE){
+    try{
+      await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js');
+      sb = window.supabase.createClient(SUPABASE.url, SUPABASE.anonKey);
+      const { data } = await sb.auth.getSession();
+      adminUser = (data && data.session && data.session.user) || null;
+      adminAuthed = !!adminUser;
+    }catch(e){ console.warn('Init Supabase :', e.message); toast('Connexion Supabase impossible — vérifie tes clés.'); }
+  }
+  await loadData();
+  router();
+}
+init();
 </script>
 </body>
 </html>
