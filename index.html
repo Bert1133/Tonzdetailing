@@ -427,8 +427,8 @@ const ADMIN_PASS = "tonz2026"; // ⚠️ utilisé seulement en mode local (sans 
    La clé anon est conçue pour être publique côté navigateur (RLS protège les données).
    ================================================================= */
 const SUPABASE = {
-  url:     "",   // ex. https://abcd1234.supabase.co
-  anonKey: ""    // clé « anon public »
+  url:     "https://nrqvkuiofgatuxfeuyla.supabase.co",
+  anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ycXZrdWlvZmdhdHV4ZmV1eWxhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMwOTQ5NTEsImV4cCI6MjA5ODY3MDk1MX0.DD857xrwyqlEH6nNget75SBzVIUAuICxGdq6XtmvK-I"
 };
 const USE_SUPABASE = !!(SUPABASE.url && SUPABASE.anonKey);
 let sb = null, adminUser = null;
